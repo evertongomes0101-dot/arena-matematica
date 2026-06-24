@@ -1,0 +1,181 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-sans: "Rajdhani", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-lime: var(--neon-lime);
+  --color-neon-amber: var(--neon-amber);
+
+  --color-team-1: var(--team-1);
+  --color-team-2: var(--team-2);
+  --color-team-3: var(--team-3);
+  --color-team-4: var(--team-4);
+  --color-team-5: var(--team-5);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(0.16 0.04 280);
+  --foreground: oklch(0.98 0.01 280);
+
+  --card: oklch(0.22 0.05 280);
+  --card-foreground: oklch(0.98 0.01 280);
+
+  --popover: oklch(0.22 0.05 280);
+  --popover-foreground: oklch(0.98 0.01 280);
+
+  --primary: oklch(0.72 0.28 330);
+  --primary-foreground: oklch(0.12 0.04 280);
+
+  --secondary: oklch(0.3 0.06 280);
+  --secondary-foreground: oklch(0.98 0.01 280);
+
+  --muted: oklch(0.26 0.04 280);
+  --muted-foreground: oklch(0.72 0.04 280);
+
+  --accent: oklch(0.78 0.22 200);
+  --accent-foreground: oklch(0.12 0.04 280);
+
+  --destructive: oklch(0.65 0.27 25);
+  --destructive-foreground: oklch(0.98 0.01 280);
+
+  --border: oklch(0.32 0.06 280 / 60%);
+  --input: oklch(0.28 0.05 280);
+  --ring: oklch(0.72 0.28 330);
+
+  --neon-pink: oklch(0.72 0.28 330);
+  --neon-cyan: oklch(0.82 0.18 200);
+  --neon-purple: oklch(0.65 0.27 295);
+  --neon-lime: oklch(0.88 0.22 130);
+  --neon-amber: oklch(0.82 0.18 70);
+
+  --team-1: oklch(0.72 0.28 330);
+  --team-2: oklch(0.78 0.2 200);
+  --team-3: oklch(0.85 0.22 130);
+  --team-4: oklch(0.8 0.2 70);
+  --team-5: oklch(0.7 0.25 295);
+
+  --gradient-arena: radial-gradient(ellipse at top, oklch(0.3 0.12 295) 0%, oklch(0.16 0.04 280) 60%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.72 0.28 330), oklch(0.65 0.27 295));
+  --gradient-accent: linear-gradient(135deg, oklch(0.82 0.18 200), oklch(0.65 0.27 295));
+  --gradient-victory: linear-gradient(135deg, oklch(0.88 0.22 130), oklch(0.82 0.18 70));
+
+  --shadow-neon: 0 0 24px oklch(0.72 0.28 330 / 50%), 0 0 60px oklch(0.65 0.27 295 / 30%);
+  --shadow-glow-cyan: 0 0 30px oklch(0.82 0.18 200 / 55%);
+  --shadow-card: 0 20px 50px -20px oklch(0 0 0 / 60%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    font-family: var(--font-sans);
+  }
+  body {
+    background: var(--gradient-arena);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 12px currentColor, 0 0 28px currentColor;
+}
+
+@utility shadow-neon {
+  box-shadow: var(--shadow-neon);
+}
+
+@utility shadow-glow-cyan {
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-gradient-accent {
+  background-image: var(--gradient-accent);
+}
+
+@utility bg-gradient-victory {
+  background-image: var(--gradient-victory);
+}
+
+@utility grid-arena {
+  background-image:
+    linear-gradient(oklch(0.82 0.18 200 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.82 0.18 200 / 8%) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.72 0.28 330 / 40%); }
+  50% { box-shadow: 0 0 40px oklch(0.72 0.28 330 / 80%), 0 0 70px oklch(0.65 0.27 295 / 50%); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+@utility animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+@utility animate-shimmer {
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 15%), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
